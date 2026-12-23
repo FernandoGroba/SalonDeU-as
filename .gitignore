@@ -7,3 +7,6 @@ instance/
 .env
 dist/
 .hallmark/shots/
+# Material local que no se publica
+referencias/
+.claude/

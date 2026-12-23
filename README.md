@@ -3,6 +3,8 @@
 Landing con reserva de turnos para un salón de uñas de Buenos Aires.
 El salón, el equipo y los precios son ficticios.
 
+**[Probar la demo](https://fernandogroba.github.io/SalonDeU-as/)**: la reserva funciona en el navegador y no se envía a nadie.
+
 ![Portada con los próximos turnos libres](docs/portada.webp)
 
 ## El problema
