@@ -71,8 +71,9 @@ html:has(.home) { scroll-padding-top: 0; }
 .tone__now, .tone__wave { position: absolute; inset: 0; }
 .tone__now { background: var(--tone); }
 .color__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: var(--gap-columns); align-items: end; }
-.tone__choice { display: grid; justify-items: start; gap: var(--space-lg); min-width: 0; }
-.tone__name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(4rem, 8.6vw, 8.5rem); letter-spacing: var(--tracking-display); line-height: 1; white-space: nowrap; color: var(--color-ink); }
+.tone__choice { container-type: inline-size; display: grid; justify-items: start; gap: var(--space-md); min-width: 0; }
+.tone__note { max-width: 22rem; }
+.tone__name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: min(clamp(4rem, 8.6vw, 8.5rem), 170cqi / var(--letters)); letter-spacing: var(--tracking-display); line-height: 1; color: var(--color-ink); }
 .scene--color h2 { margin-bottom: var(--space-sm); font-size: var(--text-display-s); }
 
 .scene--team { --shift: 16%; --focus: 50% 10%; align-items: end; min-height: 1200px; }
@@ -134,7 +135,7 @@ html:has(.home) { scroll-padding-top: 0; }
   .color__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   /* En una columna, el botón va después de la lista. */
   .tone__choice { display: contents; }
-  .tone__choice .btn { order: 1; justify-self: start; }
+  .tone__choice .btn, .tone__note { order: 1; justify-self: start; }
   .team, .team tbody { display: block; }
   .team thead { display: none; }
   .team tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--gap-columns); padding-block: var(--space-lg); border-top: 1px solid var(--glass-edge); }

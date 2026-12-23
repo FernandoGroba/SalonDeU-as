@@ -1,6 +1,6 @@
 /* Relieve de botones, realce de tarjetas y movimiento al recorrer la página. */
 .btn, .slot, .footer__icon { transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out), background-color var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
-.glass, .option label, .booking__summary { transition: border-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.glass, .option label, .booking__summary { transition: border-color var(--dur-card) var(--ease-soft), box-shadow var(--dur-card) var(--ease-soft), background-color var(--dur-long) var(--ease-out), color var(--dur-short) var(--ease-out); }
 
 @media (hover: hover) {
   /* El botón toma volumen con luz difusa, sin cantos ni saltos. */

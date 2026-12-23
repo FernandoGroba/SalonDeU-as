@@ -1,4 +1,5 @@
 {# Piezas de la reserva: calendario, horarios y resumen. #}
+{% from "macros/swatches.html" import tone_label, tone_search %}
 
 {% macro month_link(selection, month, label) %}
 {% if month %}
@@ -44,17 +45,20 @@
 {% endmacro %}
 
 {% macro tone_options(selected) %}
-<div class="times times--tone">
-  <div>
-    <input type="radio" name="tono" id="tono-salon" value=""{{ " checked" if not selected }}>
-    <label class="slot" for="tono-salon">En el salón</label>
+<div data-tone-picker>
+  {{ tone_search("buscar-tono") }}
+  <div class="times times--tone{% if TONES | length > 12 %} times--many{% endif %}" data-tone-scroll>
+    <div data-tone-item="En el salón">
+      <input type="radio" name="tono" id="tono-salon" value=""{{ " checked" if not selected }}>
+      <label class="slot" for="tono-salon">En el salón</label>
+    </div>
+    {% for slug, tone in TONES.items() %}
+    <div data-tone-item="{{ tone.name }} {{ tone.family }}">
+      <input type="radio" name="tono" id="tono-{{ slug }}" value="{{ slug }}"{{ " checked" if slug == selected }}>
+      <label class="slot" for="tono-{{ slug }}">{{ tone_label(slug) }}</label>
+    </div>
+    {% endfor %}
   </div>
-  {% for slug, name in TONES.items() %}
-  <div>
-    <input type="radio" name="tono" id="tono-{{ slug }}" value="{{ slug }}"{{ " checked" if slug == selected }}>
-    <label class="slot" for="tono-{{ slug }}"><span class="tone-dot" style="--polish: var(--tone-{{ slug }})" aria-hidden="true"></span>{{ name }}</label>
-  </div>
-  {% endfor %}
 </div>
 {% endmacro %}
 

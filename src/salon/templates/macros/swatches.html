@@ -1,11 +1,30 @@
-{# Lista de tonos. Los nombres están en data/tones.py y los colores en tokens.css. #}
+{# Lista de tonos. Todos los datos están en data/tones.py. #}
 
-{% macro tone_list(selected="granate") %}
-<div class="tones" role="group" aria-label="Tonos de esmalte">
-  {% for slug, name in TONES.items() %}
-  <button class="swatch" type="button" data-pick="{{ slug }}" data-name="{{ name }}" aria-pressed="{{ 'true' if slug == selected else 'false' }}" style="--polish: var(--tone-{{ slug }})">
-    <span class="swatch__name">{{ name }}</span><span class="swatch__lacquer" aria-hidden="true"></span>
-  </button>
-  {% endfor %}
+{% macro tone_search(id) %}
+{% if TONES | length > 12 %}
+<div class="tone-search">
+  <label for="{{ id }}">Buscar entre {{ TONES | length }} tonos</label>
+  <input type="search" id="{{ id }}" autocomplete="off" placeholder="Nombre o color, por ejemplo rojo" data-tone-search>
+  <p data-tone-empty hidden>No hay tonos con ese nombre.</p>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro tone_label(tone) %}
+{%- if tone in TONES -%}
+<span class="tone-label"><span class="tone-dot" style="--polish: {{ TONES[tone].color }}" aria-hidden="true"></span>{{ TONES[tone].name }}</span>
+{%- else -%}Se elige en el salón{%- endif -%}
+{% endmacro %}
+
+{% macro tone_list(selected) %}
+<div data-tone-picker>
+  {{ tone_search("buscar-tono") }}
+  <div class="tones{% if TONES | length > 12 %} tones--many{% endif %}" role="group" aria-label="Tonos de esmalte" data-tone-scroll>
+    {% for slug, tone in TONES.items() %}
+    <button class="swatch" type="button" data-tone-item="{{ tone.name }} {{ tone.family }}" data-pick="{{ slug }}" data-name="{{ tone.name }}" aria-pressed="{{ 'true' if slug == selected else 'false' }}" style="--polish: {{ tone.color }}">
+      <span class="swatch__name">{{ tone.name }}</span><span class="swatch__lacquer" aria-hidden="true"></span>
+    </button>
+    {% endfor %}
+  </div>
 </div>
 {% endmacro %}

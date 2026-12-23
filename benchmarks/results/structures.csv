@@ -1,0 +1,11 @@
+prueba,variante,100,1000,10000,100000
+Buscar por clave,"Diccionario, O(1)",0.064,0.068,0.062,0.061
+Buscar por clave,"Árbol B en SQLite, O(log n)",2.773,2.919,2.992,3.047
+Buscar por clave,"Árbol AVL, O(log n)",0.695,1.222,0.63,0.821
+Agregar y quitar,"Árbol B en SQLite, O(log n)",4.698,4.56,4.772,4.125
+Traer 50 turnos seguidos,"Árbol B en SQLite, O(log n + 50)",39.158,41.857,39.17,47.962
+Traer 50 turnos seguidos,"Árbol AVL, O(log n + 50)",36.403,24.028,42.941,29.462
+Ver si 8 bloques están libres,"Conjunto, O(1)",0.136,0.146,0.145,0.147
+Agregar y sacar el menor,"Heap, O(log n)",0.282,0.443,0.509,0.584
+Sumar uno y atender al primero,"Cola, O(1)",0.096,0.142,0.151,0.171
+Servicios de una profesional,"Grafo, O(1)",0.055,0.055,0.056,0.055

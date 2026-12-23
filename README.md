@@ -28,6 +28,7 @@ src/salon/
   static/css/          tokens, base, components, swatches, landing, booking, motion (relieves y movimiento)
   static/js/           muestrario, pestañas y reserva
 tests/
+benchmarks/            pruebas de rendimiento y sus resultados
 ```
 
 ## Para tener en cuenta
@@ -40,6 +41,6 @@ tests/
   `services/notifications.py`.
 - Cada escena usa una foto de `static/img` en dos anchos (`nombre-1000.webp` y `nombre-2200.webp`): para cambiarla alcanza con reemplazar ambos archivos.
 - Los perfiles de redes sociales se cargan en `config.py` (`Studio.social`) y los textos legales en `data/legal.py`. Son un modelo: debe revisarlos un profesional antes de publicar.
-- Los nombres de los tonos están en `data/tones.py` y sus colores en `tokens.css` (`--tone-*`). La reserva guarda el tono elegido, que es opcional.
+- Los tonos están en `data/tones.py`: agregar uno es sumar una línea. Con más de 12 aparece un buscador. La reserva guarda el tono elegido, que es opcional.
 - `flask init-db` también actualiza una base anterior, sin borrar reservas.
 - `flask run` es solo para desarrollo.

@@ -25,14 +25,14 @@ def create_app(config: type[Config] = Config) -> Flask:
     from .blueprints.main import bp as main_bp
     from .cli import register_commands
     from .data.legal import PAGES
-    from .data.tones import TONES
+    from .data.tones import DEFAULT_TONE, TONES
     from .filters import register_filters
 
     app.register_blueprint(main_bp)
     app.register_blueprint(booking_bp)
     app.register_blueprint(legal_bp)
     register_filters(app)
-    app.jinja_env.globals["TONES"] = TONES
+    app.jinja_env.globals.update(TONES=TONES, DEFAULT_TONE=DEFAULT_TONE)
     register_commands(app)
 
     @app.context_processor

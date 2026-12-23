@@ -1,6 +1,7 @@
 import pytest
 from sqlalchemy import inspect, text
 
+from salon.data.tones import DEFAULT_TONE, TONES, Tone
 from salon.extensions import db
 
 VALID = {
@@ -87,7 +88,8 @@ def test_chosen_tone_travels_from_landing_to_booking(client):
     assert 'name="tono" value="fucsia"' in client.get("/reservas/?tono=fucsia").text
 
     response = client.post("/reservas/", data=VALID | {"tono": "fucsia"})
-    assert "<dd>Fucsia</dd>" in client.get(response.location).text
+    detail = client.get(response.location).text
+    assert "Tono guardado" in detail and "Fucsia</span>" in detail
 
 
 @pytest.mark.parametrize("tone", ["", "inventado"])
@@ -98,6 +100,24 @@ def test_tone_is_optional_and_validated(client, tone):
 
 def test_init_db_upgrades_an_older_database(app):
     db.session.execute(text("ALTER TABLE booking DROP COLUMN tone"))
+    db.session.execute(text("DROP INDEX ix_booking_customer_email"))
     db.session.commit()
     app.test_cli_runner().invoke(args=["init-db"])
     assert "tone" in {column["name"] for column in inspect(db.engine).get_columns("booking")}
+    indexes = {index["name"] for index in inspect(db.engine).get_indexes("booking")}
+    assert "ix_booking_customer_email" in indexes
+
+
+def test_few_tones_need_no_search(client):
+    assert DEFAULT_TONE in TONES
+    assert "data-tone-search" not in client.get("/").text
+
+
+def test_catalog_grows_without_touching_templates(client, monkeypatch):
+    for index in range(500):
+        monkeypatch.setitem(TONES, f"extra-{index}", Tone(f"Extra {index}", "teal", "verde"))
+    landing = client.get("/").text
+    assert "Buscar entre 507 tonos" in landing and "Extra 499" in landing
+
+    response = client.post("/reservas/", data=VALID | {"tono": "extra-499"})
+    assert "Extra 499</span>" in client.get(response.location).text

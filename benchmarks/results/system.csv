@@ -1,0 +1,7 @@
+prueba,variante,100,1000,10000,100000
+Buscar una reserva por código,sitio,0.37,0.368,0.761,0.375
+Buscar por email,sitio,0.323,0.326,0.818,0.324
+Calcular horarios libres de 60 días,sitio,12.355,19.734,51.318,25.654
+Abrir la página de reserva,sitio,15.788,23.713,57.104,28.137
+Confirmar una reserva,sitio,38.291,12.738,17.827,13.225
+Cancelar una reserva,sitio,39.424,7.182,10.633,6.33

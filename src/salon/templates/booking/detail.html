@@ -1,5 +1,6 @@
 {% extends "layouts/base.html" %}
 {% from "macros/booking.html" import summary %}
+{% from "macros/swatches.html" import tone_label %}
 {% from "macros/ui.html" import button, button_link %}
 {% block title %}Reserva {{ booking.code }}, {{ studio.name }}{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
@@ -35,7 +36,7 @@
       ("Profesional", booking.professional.name),
       ("Día", booking.starts_at.date() | long_date | capitalize),
       ("Horario", (booking.starts_at.time() | clock) ~ " a " ~ (booking.ends_at.time() | clock)),
-      ("Tono", booking.tone_name),
+      ("Tono guardado" if booking.tone else "Tono", tone_label(booking.tone)),
       ("Precio", booking.price | price),
       ("Dirección", studio.address ~ ", " ~ studio.neighbourhood),
     ]) }}

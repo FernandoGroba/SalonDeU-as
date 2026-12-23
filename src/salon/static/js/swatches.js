@@ -33,11 +33,14 @@ export function initSwatches() {
   buttons.forEach((button) =>
     button.addEventListener("click", () => {
       const tone = button.dataset.pick;
-      if (document.documentElement.dataset.tone === tone) return;
+      if (button.getAttribute("aria-pressed") === "true") return;
       flood(button);
-      document.documentElement.dataset.tone = tone;
+      field?.style.setProperty("--tone", button.style.getPropertyValue("--polish"));
       buttons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.pick === tone)));
-      document.querySelectorAll("[data-tone-name]").forEach((el) => (el.textContent = button.dataset.name));
+      document.querySelectorAll("[data-tone-name]").forEach((el) => {
+        el.textContent = button.dataset.name;
+        el.style.setProperty("--letters", Math.max(...button.dataset.name.split(" ").map((word) => word.length)));
+      });
       document.querySelectorAll("[data-tone-link]").forEach((link) => {
         const url = new URL(link.href);
         url.searchParams.set("tono", tone);

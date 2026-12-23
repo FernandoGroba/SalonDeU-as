@@ -1,0 +1,5 @@
+prueba,variante,100,1000,10000,100000
+Buscar por clave,Árbol AVL,15,23,29,37
+Agregar uno,Árbol AVL,8,12,15,19
+Agregar y sacar el menor,Heap,12,18,23,25
+Máximo permitido,3·log2(n) + 3,22.932,32.897,42.863,52.829

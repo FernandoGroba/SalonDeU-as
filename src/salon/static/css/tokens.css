@@ -4,8 +4,8 @@
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
   --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-card: 900ms;
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
@@ -20,16 +20,14 @@
   --cream-rule: oklch(82% 0.03 60); --cream-error: oklch(46% 0.17 27);
   --font-display: "Sentient", Georgia, serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 28px; --radius-control: 16px; --radius-band: clamp(28px, 4vw, 56px); --radius-pill: 999px; --rule-hair: 1px;
-  --shadow-card: 0 1px 1px oklch(14% 0.04 320 / 0.25), 0 28px 56px -28px oklch(14% 0.04 320 / 0.7);
+  --shadow-card:  0 1px 1px oklch(14% 0.04 320 / 0.25), 0 8px 16px -10px oklch(14% 0.04 320 / 0.6);
   --card-edge: oklch(92% 0.04 80 / 0.1);
-  --shadow-soft: 0 1px 2px oklch(14% 0.04 320 / 0.3), 0 28px 64px -20px oklch(84% 0.09 82 / 0.26), inset 0 1px 0 oklch(96% 0.02 80 / 0.16);
+  --shadow-soft: 0 1px 2px oklch(14% 0.04 320 / 0.3), 0 8px 18px -10px oklch(84% 0.09 82 / 0.24), inset 0 1px 0 oklch(96% 0.02 80 / 0.16);
   /* Volumen suave: luz difusa arriba, curva abajo y un halo del mismo color. */
   --relief-up: inset 0 1px 1px oklch(99% 0.01 84 / 0.28), inset 0 -10px 14px -12px oklch(20% 0.06 320 / 0.35), 0 10px 26px -14px oklch(84% 0.09 82 / 0.5);
   --relief-down: inset 0 2px 8px -2px oklch(20% 0.06 320 / 0.35);
   --accent-wash: oklch(84% 0.09 82 / 0.14);
   --gloss: linear-gradient(105deg, transparent 30%, oklch(99% 0.008 84 / 0.34) 44%, oklch(99% 0.008 84 / 0.06) 56%, transparent 70%);
-  --tone-granate: oklch(37% 0.135 18); --tone-fucsia: oklch(48% 0.2 355); --tone-coral: oklch(71% 0.16 36);
-  --tone-oro: oklch(82% 0.13 88); --tone-nacar: oklch(90% 0.028 50); --tone-malva: oklch(73% 0.09 330); --tone-petroleo: oklch(37% 0.07 215);
   --tracking-display: -0.022em; --display-weight: 300; --serif-small: 400;
 }
 
@@ -40,16 +38,7 @@
   --color-ink: var(--cream-ink); --color-ink-2: var(--cream-ink-2); --color-muted: var(--cream-muted);
   --color-rule: var(--cream-rule); --color-error: var(--cream-error);
   --color-accent: var(--cream-ink); --color-accent-2: var(--cream-ink-2); --color-accent-ink: var(--cream-paper); --color-focus: var(--cream-ink);
-  --shadow-soft: 0 1px 2px oklch(25% 0.06 320 / 0.08), 0 20px 44px -20px oklch(25% 0.06 320 / 0.35);
+  --shadow-soft: 0 1px 2px oklch(25% 0.06 320 / 0.08), 0 6px 14px -8px oklch(25% 0.06 320 / 0.3);
   --relief-up: inset 0 1px 1px oklch(96% 0.02 80 / 0.22), inset 0 -10px 14px -12px oklch(12% 0.04 320 / 0.3), 0 10px 24px -14px oklch(25% 0.06 320 / 0.45);
   --accent-wash: oklch(25% 0.06 320 / 0.07);
 }
-
-/* Tono elegido en el muestrario. */
-:root { --tone: var(--tone-granate); }
-:root[data-tone="fucsia"] { --tone: var(--tone-fucsia); }
-:root[data-tone="petroleo"] { --tone: var(--tone-petroleo); }
-:root[data-tone="coral"] { --tone: var(--tone-coral); }
-:root[data-tone="oro"] { --tone: var(--tone-oro); }
-:root[data-tone="nacar"] { --tone: var(--tone-nacar); }
-:root[data-tone="malva"] { --tone: var(--tone-malva); }

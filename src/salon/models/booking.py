@@ -26,7 +26,7 @@ class Booking(db.Model):
     price: Mapped[int]  # precio al momento de reservar
     tone: Mapped[str | None]  # vacío: se elige en el salón
     customer_name: Mapped[str]
-    customer_email: Mapped[str]
+    customer_email: Mapped[str] = mapped_column(index=True)
     customer_phone: Mapped[str]
     status: Mapped[BookingStatus] = mapped_column(default=BookingStatus.CONFIRMED)
     created_at: Mapped[datetime]
@@ -41,7 +41,7 @@ class Booking(db.Model):
 
     @property
     def tone_name(self) -> str:
-        return TONES.get(self.tone, "Se elige en el salón")
+        return TONES[self.tone].name if self.tone in TONES else "Se elige en el salón"
 
 
 class BookingBlock(db.Model):
@@ -54,6 +54,6 @@ class BookingBlock(db.Model):
     __table_args__ = (UniqueConstraint("professional_id", "starts_at"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    booking_id: Mapped[int] = mapped_column(ForeignKey("booking.id"))
+    booking_id: Mapped[int] = mapped_column(ForeignKey("booking.id"), index=True)
     professional_id: Mapped[int] = mapped_column(ForeignKey("professional.id"))
     starts_at: Mapped[datetime]

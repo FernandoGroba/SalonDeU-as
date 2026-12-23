@@ -18,3 +18,20 @@
 .swatch:disabled { opacity: 0.55; cursor: not-allowed; }
 @media (max-width: 40rem) { .swatch { grid-template-columns: minmax(0, 1fr) minmax(0, 132px); } }
 @media (prefers-reduced-motion: reduce) { .swatch, .swatch__name, .swatch__lacquer { transition: none; } }
+
+/* Con muchos tonos la lista se recorre adentro del panel y se puede buscar. */
+.tones--many { position: relative; max-height: 290px; overflow-y: auto; padding-right: var(--space-sm); scrollbar-color: var(--color-accent) transparent; scrollbar-width: thin; }
+.tones--many .swatch:focus-visible { outline-offset: -2px; }
+.tone-search { margin-top: var(--space-md); }
+.booking .tone-search { margin: 0 0 var(--space-md); }
+.tone-search label { display: block; margin-bottom: var(--space-2xs); color: var(--color-ink-2); }
+.tone-search input { width: 100%; min-height: 48px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-control); background: transparent; color: var(--color-ink); font: inherit; }
+.tone-search input::placeholder { color: var(--color-muted); opacity: 1; }
+.tone-search input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.tone-search p { margin-top: var(--space-sm); }
+@media (scripting: none) { .tone-search { display: none; } }
+[data-tone-item][hidden] { display: none; }
+
+/* Muestra chica con el nombre: reserva, resumen y detalle. */
+.tone-label { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.tone-dot { flex: none; width: 28px; height: 16px; border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: var(--gloss), var(--polish); }

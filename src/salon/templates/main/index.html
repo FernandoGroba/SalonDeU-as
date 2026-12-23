@@ -42,19 +42,20 @@
 {% call scene("color", "color", "tone-title") %}
   {{ scene_photo("colores", "colores", "Una clienta con anillos de plata recorre un muestrario de esmaltes en abanico", 2200, 1467,
                  "Una clienta eligiendo color, con el muestrario al centro") }}
-  <div class="tone" data-tone-field aria-hidden="true">
+  <div class="tone" data-tone-field aria-hidden="true" style="--tone: {{ TONES[DEFAULT_TONE].color }}">
     <div class="tone__now" data-tone-now></div>
     <div class="tone__wave" data-tone-wave hidden></div>
   </div>
   <div class="container color__grid">
     <div class="tone__choice">
-      <p class="tone__name" data-tone-name aria-live="polite">Granate</p>
-      <a class="btn btn--primary" href="{{ url_for('booking.new', tono='granate') }}" data-tone-link><span>Reservar con <span data-tone-name>Granate</span></span></a>
+      <p class="tone__name" data-tone-name aria-live="polite" style="--letters: {{ TONES[DEFAULT_TONE].name | length }}">{{ TONES[DEFAULT_TONE].name }}</p>
+      <a class="btn btn--primary" href="{{ url_for('booking.new', tono=DEFAULT_TONE) }}" data-tone-link><span>Reservar con <span data-tone-name>{{ TONES[DEFAULT_TONE].name }}</span></span></a>
+      <p class="tone__note"><span data-tone-name>{{ TONES[DEFAULT_TONE].name }}</span> se guarda en la reserva al confirmar el turno.</p>
     </div>
     {% call glass("panel") %}
       <h2 id="tone-title">El color se elige con calma</h2>
-      <p class="lead">El tono se prueba en la uña antes de decidir. Al tocar un tono, el salón toma su color.</p>
-      {{ tone_list() }}
+      <p class="lead">El tono elegido queda guardado en la reserva, junto con el día y el horario. En el salón se prueba en la uña y todavía puede cambiarse.</p>
+      {{ tone_list(DEFAULT_TONE) }}
     {% endcall %}
   </div>
 {% endcall %}

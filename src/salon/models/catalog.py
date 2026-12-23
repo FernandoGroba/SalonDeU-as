@@ -11,7 +11,7 @@ professional_services = Table(
     "professional_services",
     Base.metadata,
     Column("professional_id", ForeignKey("professional.id"), primary_key=True),
-    Column("service_id", ForeignKey("service.id"), primary_key=True),
+    Column("service_id", ForeignKey("service.id"), primary_key=True, index=True),
 )
 
 
@@ -52,7 +52,7 @@ class Shift(db.Model):
     """Jornada de una profesional en un día de la semana (0 = lunes)."""
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    professional_id: Mapped[int] = mapped_column(ForeignKey("professional.id"))
+    professional_id: Mapped[int] = mapped_column(ForeignKey("professional.id"), index=True)
     weekday: Mapped[int]
     starts: Mapped[time]
     ends: Mapped[time]

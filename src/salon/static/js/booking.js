@@ -1,3 +1,5 @@
+import { readPicker, restorePicker } from "./tones.js";
+
 // Actualiza la reserva sin recargar: pide la misma página y reemplaza el panel.
 // Sin JavaScript, el botón "Continuar" envía el mismo formulario.
 export function initBooking(root) {
@@ -12,8 +14,10 @@ export function initBooking(root) {
       if (!response.ok) throw new Error(response.status);
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       const contact = readContact();
+      const picker = readPicker(root);
       root.replaceChildren(...page.getElementById(root.id).childNodes);
       writeContact(contact);
+      restorePicker(root, picker);
       history.replaceState(null, "", url);
       document.getElementById(focusId)?.focus({ preventScroll: true });
       root.removeAttribute("aria-busy");
@@ -29,7 +33,7 @@ export function initBooking(root) {
 
   root.addEventListener("change", (event) => {
     const form = event.target.closest("[data-choices]");
-    if (!form) return;
+    if (!form || !event.target.name) return;
     const params = new URLSearchParams(new FormData(form));
     if (event.target.name === "fecha") params.set("fecha", event.target.value);
     load(`${form.action.split("?")[0]}?${params}`, event.target.id);
@@ -49,5 +53,6 @@ export function initBooking(root) {
     event.target.dataset.sent = "true";
   });
 
+  restorePicker(root);
   root.querySelector("[aria-invalid]")?.focus();
 }
