@@ -1,0 +1,84 @@
+{# Marco del sitio: barra de navegación y pie. #}
+{% from "macros/ui.html" import button_link %}
+{% from "macros/icons.html" import logo, social_icon %}
+
+{% macro nav_links() %}
+  <li><a href="{{ url_for('main.index') }}#carta">Carta</a></li>
+  <li><a href="{{ url_for('main.index') }}#equipo">Equipo</a></li>
+  <li><a href="{{ url_for('main.index') }}#visita">Visita</a></li>
+  <li><a href="{{ url_for('booking.lookup') }}">Mi reserva</a></li>
+{% endmacro %}
+
+{% macro site_nav(studio) %}
+<header class="nav">
+  <div class="container nav__bar">
+    <a class="nav__brand" href="{{ url_for('main.index') }}" aria-label="{{ studio.name }}, inicio">{{ logo(studio.name) }}</a>
+    <nav class="nav__wide" aria-label="Principal"><ul>{{ nav_links() }}</ul></nav>
+    {{ button_link("Reservar", url_for('booking.new'), "quiet") }}
+    <details class="nav__menu">
+      <summary>Menú</summary>
+      <nav aria-label="Menú"><ul>{{ nav_links() }}</ul></nav>
+    </details>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro site_footer(studio, year, legal_pages) %}
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <p class="footer__line">Hasta el próximo color.</p>
+      {{ button_link("Reservar turno", url_for('booking.new')) }}
+    </div>
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="footer__logo" href="{{ url_for('main.index') }}" aria-label="{{ studio.name }}, inicio">{{ logo(studio.name) }}</a>
+        <p>Salón de uñas en {{ studio.neighbourhood }}. Manicura, extensiones y rituales, siempre con turno y con profesional a elección.</p>
+        <address>
+          {{ studio.address }}, {{ studio.city }}<br>
+          {{ studio.hours }}<br>
+          <a href="mailto:{{ studio.email }}">{{ studio.email }}</a>
+        </address>
+      </div>
+      <nav aria-labelledby="footer-menu">
+        <h2 id="footer-menu">Menú</h2>
+        <ul>
+          <li><a href="{{ url_for('main.index') }}#carta">Carta</a></li>
+          <li><a href="{{ url_for('main.index') }}#color">Colores</a></li>
+          <li><a href="{{ url_for('main.index') }}#equipo">Equipo</a></li>
+          <li><a href="{{ url_for('main.index') }}#visita">Visita</a></li>
+          <li><a href="{{ url_for('booking.lookup') }}">Mi reserva</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legales</h2>
+        <ul>
+          {% for item in legal_pages %}
+          <li><a href="{{ url_for('legal.page', slug=item.slug) }}">{{ item.title }}</a></li>
+          {% endfor %}
+          <li><a href="{{ url_for('booking.lookup') }}">Botón de arrepentimiento</a></li>
+          <li><a href="https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor" rel="noopener">Defensa del consumidor</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-social">
+        <h2 id="footer-social">Redes sociales</h2>
+        <ul class="footer__social">
+          {% for icon, label, href in studio.social %}
+          <li><a href="{{ href }}" rel="noopener"><span class="footer__icon">{{ social_icon(icon) }}</span>{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__end">
+      <p class="footer__small">{{ year }}, {{ studio.name }}. Proyecto de demostración: el local, el equipo y los precios son ficticios.</p>
+      <p class="footer__small" data-credits>Fotografías de Pexels:
+      <a href="https://www.pexels.com/photo/hospitable-woman-standing-behind-front-desk-3771087/">Olly</a>,
+      <a href="https://www.pexels.com/photo/a-manicurist-cleaning-a-woman-s-fingernails-7446921/">Gustavo Fring</a>,
+      <a href="https://www.pexels.com/photo/vibrant-nail-polish-palette-at-modern-salon-34930138/">José Antonio Otegui Auzmendi</a>,
+      <a href="https://www.pexels.com/photo/people-at-front-desk-5378703/">cottonbro</a>,
+      <a href="https://www.pexels.com/photo/reception-desk-in-beauty-studio-7195809/">Artbovich</a>.
+    </p>
+    </div>
+  </div>
+</footer>
+{% endmacro %}

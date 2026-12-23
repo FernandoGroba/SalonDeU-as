@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+{% from "macros/forms.html" import text_field %}
+{% from "macros/ui.html" import button %}
+{% block title %}Mi reserva, {{ studio.name }}{% endblock %}
+{% block content %}
+<div class="page-head container">
+  <h1>Mi reserva</h1>
+</div>
+<div class="band-cream booking">
+  <div class="container">
+    <form class="lookup" method="post" novalidate>
+      {{ form.csrf_token if form.csrf_token }}
+      {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+      {{ text_field(form.codigo) }}
+      {{ text_field(form.email) }}
+      {{ button("Buscar reserva") }}
+    </form>
+  </div>
+</div>
+{% endblock %}

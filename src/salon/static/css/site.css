@@ -1,0 +1,19 @@
+/* Hallmark · shape: Photographic scenes · genre: editorial · theme: Atelier (by request, plum, cream and gold, after the user's refe_01) · job: book
+ * hero: Scene · nav: overlay, glass on scroll · footer: mast, four columns, socials last · imagery: photographs, Pexels 5, one plum wash · signature: the receptionist at the desk with the real free times on a glass bar in front of her
+ * axes: dark/roman-serif/warm-gold · posture: full-bleed photographs, dark glass, gold signal, one polish tone · contrast: pass · fold: pass · finish-review: in-thread · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: E, four photographed scenes; one wash and one glass hold them together */
+/* Hallmark · waive 83 · photograph-led sections in a row · the user asked for every section to happen inside a scene */
+/* Hallmark · waive 59 · full-bleed scenes meet edge to edge · each fades to the same plum, and the padding inside separates the content */
+/* Hallmark · dismissed 29 · the glass is the material of the user's reference refe_01, over real photographs */
+/* Hallmark · dismissed F24 · the lit hairline is the edge of the glass pane, the shadow lifts it off the photograph */
+/* Hallmark · dismissed 11 · the user asked for a relief hover on buttons; cards answer with a line and a soft shadow and do not lift */
+/* Hallmark · dismissed F8 · one scroll idea, the photograph drifts behind its rising pane; the nav only gains its glass */
+/* Hallmark · dismissed F17 · the team action cell counts visually hidden text; on screen it reads Reservar on one line */
+/* Hallmark · dismissed F7 · the pill radius sits on day and time controls and on the lacquer samples, all of them clickable */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./components.css");
+@import url("./swatches.css");
+@import url("./landing.css");
+@import url("./booking.css");
+@import url("./motion.css");

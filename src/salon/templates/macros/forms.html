@@ -1,0 +1,26 @@
+{# Campos de formulario con etiqueta, ayuda y error. #}
+
+{% macro text_field(field) %}
+{% set help_id = field.id ~ "-ayuda" %}
+<div class="field">
+  {{ field.label }}
+  {% if field.errors %}
+    {{ field(**{"aria-describedby": help_id, "aria-invalid": "true"}) }}
+  {% else %}
+    {{ field(**{"aria-describedby": help_id}) }}
+  {% endif %}
+  <p class="field__help" id="{{ help_id }}">{{ field.errors[0] if field.errors }}</p>
+</div>
+{% endmacro %}
+
+{% macro option(name, value, title, detail=none, aside=none, checked=false) %}
+{% set id = name ~ "-" ~ (value or "todas") %}
+<div class="option">
+  <input type="radio" id="{{ id }}" name="{{ name }}" value="{{ value }}"{{ " checked" if checked }}>
+  <label for="{{ id }}">
+    <span class="option__title">{{ title }}</span>
+    {% if aside %}<span class="option__aside">{{ aside }}</span>{% endif %}
+    {% if detail %}<span class="option__detail">{{ detail }}</span>{% endif %}
+  </label>
+</div>
+{% endmacro %}

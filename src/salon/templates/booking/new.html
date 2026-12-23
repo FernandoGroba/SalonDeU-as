@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %}Reservar turno en {{ studio.name }}{% endblock %}
+{% block content %}
+<div class="page-head container">
+  <h1>Reservar turno</h1>
+</div>
+<div class="band-cream booking">
+  <div class="container" id="reserva" data-booking>{% include "booking/_panel.html" %}</div>
+</div>
+{% endblock %}

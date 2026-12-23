@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+{% from "macros/booking.html" import summary %}
+{% from "macros/ui.html" import button, button_link %}
+{% block title %}Reserva {{ booking.code }}, {{ studio.name }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="page-head container">
+  <h1>{{ "Turno cancelado" if booking.is_cancelled else "Turno confirmado" }}</h1>
+</div>
+<div class="band-cream booking">
+  <div class="container detail">
+    {% for message in get_flashed_messages() %}<p class="notice" role="alert">{{ message }}</p>{% endfor %}
+    <div>
+      <p class="detail__label">Código de reserva</p>
+      <p class="detail__code figure">{{ booking.code }}</p>
+      {% if booking.is_cancelled %}
+      <p>El horario volvió a quedar libre.</p>
+      {{ button_link("Reservar otro turno", url_for('booking.new')) }}
+      {% else %}
+      <p>Conviene guardar este código: junto con el email, permite consultar o cancelar el turno desde <a href="{{ url_for('booking.lookup') }}">Mi reserva</a>.</p>
+      {% if can_cancel %}
+      <details class="cancel">
+      <summary>Cancelar turno</summary>
+      <form method="post" action="{{ url_for('booking.cancel', code=booking.code) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <p>El horario queda libre para otra persona y no puede recuperarse.</p>
+        {{ button("Confirmar cancelación", "quiet") }}
+      </form>
+      </details>
+      {% endif %}
+      {% endif %}
+    </div>
+    {{ summary([
+      ("Servicio", booking.service.name),
+      ("Profesional", booking.professional.name),
+      ("Día", booking.starts_at.date() | long_date | capitalize),
+      ("Horario", (booking.starts_at.time() | clock) ~ " a " ~ (booking.ends_at.time() | clock)),
+      ("Tono", booking.tone_name),
+      ("Precio", booking.price | price),
+      ("Dirección", studio.address ~ ", " ~ studio.neighbourhood),
+    ]) }}
+  </div>
+</div>
+{% endblock %}

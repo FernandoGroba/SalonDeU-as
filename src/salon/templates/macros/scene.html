@@ -1,0 +1,19 @@
+{# Escena: fotografía a sangre con paneles de vidrio encima. Cada foto existe en 1000 y 2200 px de ancho. #}
+
+{% macro scene_photo(slot, file, alt, width, height, wanted, lazy=true) %}
+<figure class="scene__photo" data-slot="{{ slot }}" data-alt="{{ wanted }}">
+  <img src="{{ url_for('static', filename='img/' ~ file ~ '-2200.webp') }}"
+       srcset="{{ url_for('static', filename='img/' ~ file ~ '-1000.webp') }} 1000w, {{ url_for('static', filename='img/' ~ file ~ '-2200.webp') }} 2200w"
+       sizes="(max-width: 40rem) 150vw, 100vw" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" {{ 'loading="lazy"' | safe if lazy else 'fetchpriority="high"' | safe }}>
+</figure>
+{%- endmacro %}
+
+{% macro scene(name, id, titled) %}
+<section class="scene scene--{{ name }}" id="{{ id }}" aria-labelledby="{{ titled }}">
+  {{ caller() }}
+</section>
+{% endmacro %}
+
+{% macro glass(class="") %}
+<div class="glass {{ class }}">{{ caller() }}</div>
+{% endmacro %}

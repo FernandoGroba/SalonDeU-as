@@ -1,0 +1,11 @@
+{# Lista de tonos. Los nombres están en data/tones.py y los colores en tokens.css. #}
+
+{% macro tone_list(selected="granate") %}
+<div class="tones" role="group" aria-label="Tonos de esmalte">
+  {% for slug, name in TONES.items() %}
+  <button class="swatch" type="button" data-pick="{{ slug }}" data-name="{{ name }}" aria-pressed="{{ 'true' if slug == selected else 'false' }}" style="--polish: var(--tone-{{ slug }})">
+    <span class="swatch__name">{{ name }}</span><span class="swatch__lacquer" aria-hidden="true"></span>
+  </button>
+  {% endfor %}
+</div>
+{% endmacro %}

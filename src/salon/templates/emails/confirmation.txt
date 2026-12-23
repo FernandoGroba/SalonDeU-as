@@ -1,0 +1,12 @@
+Para: {{ booking.customer_email }}
+Asunto: Turno confirmado en {{ studio.name }}
+
+{{ booking.customer_name }}, el turno está confirmado.
+
+Servicio: {{ booking.service.name }}
+Profesional: {{ booking.professional.name }}
+Día: {{ booking.starts_at.date() | long_date }}
+Horario: {{ booking.starts_at.time() | clock }}
+Tono: {{ booking.tone_name }}
+Dirección: {{ studio.address }}, {{ studio.neighbourhood }}
+Código de reserva: {{ booking.code }}

@@ -1,0 +1,89 @@
+{% extends "layouts/base.html" %}
+{% from "macros/ui.html" import button_link %}
+{% from "macros/scene.html" import scene, scene_photo, glass %}
+{% from "macros/swatches.html" import tone_list %}
+{% from "macros/salon.html" import openings_board, service_menu, spotlight_card, team_table %}
+
+{% block body_class %}home{% endblock %}
+
+{% block content %}
+{% call scene("hero", "inicio", "hero-title") %}
+  {{ scene_photo("recepcion", "recepcion", "Recepcionista sonriente detrás del mostrador, en una sala clásica con lámparas encendidas", 2200, 1540,
+                 "Quien recibe en el salón, detrás del mostrador, con la figura a la derecha", lazy=false) }}
+  <div class="container hero__text">
+    <h1 id="hero-title">Manos que se hacen notar.</h1>
+    <p class="lead">Manicura de autor en {{ studio.neighbourhood }}, con turno.</p>
+    <div class="actions">
+      {{ button_link("Reservar turno", url_for('booking.new')) }}
+      {{ button_link("Ver la carta", "#carta", "quiet") }}
+    </div>
+    {% call glass("spotlight") %}{{ spotlight_card(spotlight) }}{% endcall %}
+  </div>
+  <div class="container hero__times">
+    {% call glass("times-bar") %}
+      <div class="times-bar__head">
+        <h2>Próximos turnos libres</h2>
+        <p>{{ featured.name }}, {{ featured.duration_minutes | duration }}</p>
+      </div>
+      {{ openings_board(openings, featured) }}
+    {% endcall %}
+  </div>
+{% endcall %}
+
+{% call scene("menu", "carta", "menu-title") %}
+  {{ scene_photo("manicura", "manicura", "Manicurista con guantes trabajando sobre la mano de una clienta en la mesa del salón", 2200, 1467,
+                 "Un servicio en curso, con las manos a la derecha del cuadro") }}
+  <div class="container">
+    <h2 id="menu-title">La carta</h2>
+    {% call glass("panel menu-panel") %}{{ service_menu(menu) }}{% endcall %}
+  </div>
+{% endcall %}
+
+{% call scene("color", "color", "tone-title") %}
+  {{ scene_photo("colores", "colores", "Una clienta con anillos de plata recorre un muestrario de esmaltes en abanico", 2200, 1467,
+                 "Una clienta eligiendo color, con el muestrario al centro") }}
+  <div class="tone" data-tone-field aria-hidden="true">
+    <div class="tone__now" data-tone-now></div>
+    <div class="tone__wave" data-tone-wave hidden></div>
+  </div>
+  <div class="container color__grid">
+    <div class="tone__choice">
+      <p class="tone__name" data-tone-name aria-live="polite">Granate</p>
+      <a class="btn btn--primary" href="{{ url_for('booking.new', tono='granate') }}" data-tone-link><span>Reservar con <span data-tone-name>Granate</span></span></a>
+    </div>
+    {% call glass("panel") %}
+      <h2 id="tone-title">El color se elige con calma</h2>
+      <p class="lead">El tono se prueba en la uña antes de decidir. Al tocar un tono, el salón toma su color.</p>
+      {{ tone_list() }}
+    {% endcall %}
+  </div>
+{% endcall %}
+
+{% call scene("team", "equipo", "team-title") %}
+  {{ scene_photo("clienta", "clienta", "Una clienta de pelo rizado toca la campanilla del mostrador mientras la atienden", 2200, 1466,
+                 "Una clienta en la recepción, con el rostro en la mitad superior") }}
+  <div class="container">
+    <div class="scene__head">
+      <h2 id="team-title">Cuatro agendas para elegir</h2>
+      <p class="lead">Cada profesional atiende en sus propios días y horarios.</p>
+    </div>
+    {% call glass("panel") %}{{ team_table(professionals) }}{% endcall %}
+  </div>
+{% endcall %}
+
+{% call scene("visit", "visita", "visit-title") %}
+  {{ scene_photo("salon", "salon", "Recepción del salón con molduras blancas, piso de mármol negro y luces a la vista", 2200, 1468,
+                 "El local vacío, con el mostrador a la izquierda") }}
+  <div class="container">
+    {% call glass("panel visit-panel") %}
+      <h2 id="visit-title">En {{ studio.neighbourhood }}, solo con turno</h2>
+      <dl class="facts">
+        <div><dt>Dirección</dt><dd>{{ studio.address }}, {{ studio.city }}</dd></div>
+        <div><dt>Horario</dt><dd>{{ studio.hours }}</dd></div>
+        <div><dt>Consultas</dt><dd><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></dd></div>
+      </dl>
+      {{ button_link("Reservar turno", url_for('booking.new')) }}
+    {% endcall %}
+  </div>
+{% endcall %}
+{% endblock %}

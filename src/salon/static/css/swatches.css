@@ -1,0 +1,20 @@
+/* Lista de tonos: filas como las de la carta, con una muestra de laca a la derecha. */
+.tones { margin-top: var(--space-lg); border-top: 1px solid var(--color-accent); }
+.swatch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 200px); align-items: center; gap: var(--space-md); width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid var(--glass-edge); background: none; color: var(--color-ink-2); text-align: left; cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.swatch:last-child { border-bottom: 0; }
+.swatch__name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-xl); letter-spacing: var(--tracking-display); line-height: 1.2; transform-origin: 0 50%; transition: transform var(--dur-long) var(--ease-out); }
+/* La muestra ocupa todo su ancho y se descubre al elegirla. */
+.swatch__lacquer { height: 32px; background: var(--gloss) right / 64px 100% no-repeat, var(--polish); clip-path: inset(6px 0 6px calc(100% - 64px) round var(--radius-pill)); transition: clip-path var(--dur-long) var(--ease-out); }
+.swatch[aria-pressed="true"] { color: var(--color-accent); }
+.swatch[aria-pressed="true"] .swatch__name { transform: scale(1.2); }
+.swatch[aria-pressed="true"] .swatch__lacquer { background-size: 100% 100%, auto; clip-path: inset(0 0 0 0 round var(--radius-pill)); }
+@media (hover: hover) {
+  .swatch:hover { color: var(--color-ink); }
+  .swatch[aria-pressed="false"]:hover .swatch__name { transform: translateX(6px); }
+  .swatch[aria-pressed="false"]:hover .swatch__lacquer { clip-path: inset(3px 0 3px calc(100% - 112px) round var(--radius-pill)); }
+}
+.swatch:active { color: var(--color-accent-2); }
+.swatch:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--space-2xs); }
+.swatch:disabled { opacity: 0.55; cursor: not-allowed; }
+@media (max-width: 40rem) { .swatch { grid-template-columns: minmax(0, 1fr) minmax(0, 132px); } }
+@media (prefers-reduced-motion: reduce) { .swatch, .swatch__name, .swatch__lacquer { transition: none; } }

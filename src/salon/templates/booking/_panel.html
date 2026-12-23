@@ -1,0 +1,91 @@
+{% from "macros/ui.html" import button %}
+{% from "macros/forms.html" import option, text_field %}
+{% from "macros/booking.html" import calendar, summary, time_options, tone_options %}
+{% set service, professional = selection.service, selection.professional %}
+
+{% if notice %}<p class="notice" role="alert">{{ notice }}</p>{% endif %}
+<div class="booking__grid">
+  <div class="booking__steps">
+    <form id="eleccion" method="get" action="{{ url_for('booking.new') }}" data-choices>
+      <fieldset class="step">
+        <legend>Servicio</legend>
+        {% if professional and not service %}
+        <input type="hidden" name="profesional" value="{{ professional.slug }}">
+        <p class="step__note">Servicios de {{ professional.name }}. <a data-swap href="{{ url_for('booking.new', tono=selection.tone) }}">Ver todos</a></p>
+        {% endif %}
+        <div class="options options--two">
+          {% for item in selection.services %}
+          {{ option("servicio", item.slug, item.name, item.duration_minutes | duration, item.price | price, item == service) }}
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      {% if service %}
+      <fieldset class="step">
+        <legend>Profesional</legend>
+        <div class="options options--two">
+          {{ option("profesional", "", "Sin preferencia", "Muestra todos los horarios", none, not professional) }}
+          {% for person in service.professionals %}
+          {{ option("profesional", person.slug, person.name, person.specialty, none, person == professional) }}
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend>Día</legend>
+        {% if selection.openings %}{{ calendar(selection) }}
+        {% else %}<p>No quedan turnos con esta combinación. Otra profesional puede tener lugar.</p>{% endif %}
+      </fieldset>
+      {% endif %}
+
+      {% if selection.day %}
+      <fieldset class="step">
+        <legend>Horario</legend>
+        <p class="step__note">{{ selection.day | long_date | capitalize }}</p>
+        {{ time_options(selection) }}
+      </fieldset>
+      {% endif %}
+      {% if selection.is_complete %}
+      <fieldset class="step">
+        <legend>Tono</legend>
+        <p class="step__note">Es opcional y puede cambiarse el día del turno.</p>
+        {{ tone_options(selection.tone) }}
+      </fieldset>
+      {% elif selection.tone %}
+      <input type="hidden" name="tono" value="{{ selection.tone }}">
+      {% endif %}
+      <noscript><button class="btn btn--quiet" type="submit">Continuar</button></noscript>
+    </form>
+
+    {% if selection.is_complete or form.nombre.data %}
+    <form class="step" id="datos" method="post" action="{{ url_for('booking.create') }}" novalidate data-contact>
+      <h2 class="step__title">Datos de contacto</h2>
+      {{ form.csrf_token if form.csrf_token }}
+      {% if selection.is_complete %}
+      <input type="hidden" name="servicio" value="{{ service.slug }}">
+      <input type="hidden" name="profesional" value="{{ professional.slug if professional }}">
+      <input type="hidden" name="fecha" value="{{ selection.day.isoformat() }}">
+      <input type="hidden" name="hora" value="{{ selection.time | clock }}">
+      <input type="hidden" name="tono" value="{{ selection.tone or '' }}">
+      {% endif %}
+      {{ text_field(form.nombre) }}
+      <div class="field-pair">{{ text_field(form.email) }}{{ text_field(form.telefono) }}</div>
+      {% if selection.is_complete %}{{ button("Confirmar reserva") }}
+      {% else %}<p>Falta elegir un horario libre para confirmar.</p>{% endif %}
+    </form>
+    {% endif %}
+  </div>
+
+  <aside class="booking__summary" aria-label="Resumen del turno">
+    <h2 class="step__title">El turno</h2>
+    {{ summary([
+      ("Servicio", service.name if service),
+      ("Profesional", professional.name if professional else ("Sin preferencia" if service)),
+      ("Día", selection.day | long_date | capitalize if selection.day),
+      ("Horario", selection.time | clock if selection.time),
+      ("Tono", TONES.get(selection.tone, "Se elige en el salón")),
+    ]) }}
+    {% if service %}<p class="booking__price figure">{{ service.price | price }}</p>
+    <p class="step__note">Se paga en el local.</p>{% endif %}
+  </aside>
+</div>

@@ -1,0 +1,25 @@
+{% from "macros/chrome.html" import site_nav, site_footer %}
+<!doctype html>
+<html lang="es-AR" data-tone="granate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ studio.name }}, manicura de autor en {{ studio.neighbourhood }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Salón de uñas en {{ studio.neighbourhood }}, {{ studio.city }}. Reserva online con día, horario y profesional a elección.{% endblock %}">
+  {% block robots %}{% endblock %}
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/site.css') }}" rel="stylesheet">
+  <script src="{{ url_for('static', filename='js/app.js') }}" type="module"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Ir al contenido</a>
+  {{ site_nav(studio) }}
+  <main id="main">{% block content %}{% endblock %}</main>
+  {{ site_footer(studio, current_year, legal_pages) }}
+</body>
+</html>

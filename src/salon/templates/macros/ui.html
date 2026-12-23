@@ -1,0 +1,9 @@
+{# Piezas básicas: botones. #}
+
+{% macro button_link(label, href, kind="primary", described=none) %}
+<a class="btn btn--{{ kind }}" href="{{ href }}">{{ label }}{% if described %}<span class="visually-hidden"> {{ described }}</span>{% endif %}</a>
+{%- endmacro %}
+
+{% macro button(label, kind="primary", form=none) %}
+<button class="btn btn--{{ kind }}" type="submit"{% if form %} form="{{ form }}"{% endif %}>{{ label }}</button>
+{%- endmacro %}

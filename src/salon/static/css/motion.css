@@ -1,0 +1,29 @@
+/* Relieve de botones, realce de tarjetas y movimiento al recorrer la página. */
+.btn, .slot, .footer__icon { transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out), background-color var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
+.glass, .option label, .booking__summary { transition: border-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+
+@media (hover: hover) {
+  /* El botón toma volumen con luz difusa, sin cantos ni saltos. */
+  .btn:hover, .slot:hover, .footer__social a:hover .footer__icon { transform: translateY(-1px); box-shadow: var(--relief-up); }
+  .btn--quiet:hover, .slot:hover, .footer__social a:hover .footer__icon { background: var(--accent-wash); border-color: var(--color-accent); }
+  /* La tarjeta se dibuja con un borde de 1px y una sombra suave. */
+  .glass:hover, .option label:hover, .booking__summary:hover { border-color: var(--color-accent); box-shadow: var(--shadow-soft); }
+  .service h3, .team__name { transition: transform var(--dur-long) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .service:hover h3, .team tr:hover .team__name { transform: translateX(6px); color: var(--color-accent); }
+}
+/* Al apretar vuelve a su lugar y pierde la luz. */
+.btn:active, .slot:active, .footer__social a:active .footer__icon { transform: none; box-shadow: var(--relief-down); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene--hero > .scene__photo > img { animation: settle 2200ms var(--ease-out) both; }
+  @keyframes settle { from { transform: scale(1.08); } }
+
+  @supports (animation-timeline: view()) {
+    /* La foto se desplaza más lento que la página. */
+    .scene:not(.scene--hero) > .scene__photo > img { animation: drift linear both; animation-timeline: view(); }
+    @keyframes drift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
+    /* Los paneles suben al entrar en pantalla. */
+    .scene:not(.scene--hero) .glass { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 260px; }
+    @keyframes rise { from { opacity: 0.15; translate: 0 56px; } }
+  }
+}

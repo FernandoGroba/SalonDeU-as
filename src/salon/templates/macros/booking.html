@@ -1,0 +1,67 @@
+{# Piezas de la reserva: calendario, horarios y resumen. #}
+
+{% macro month_link(selection, month, label) %}
+{% if month %}
+<a data-swap href="{{ url_for('booking.new', servicio=selection.service.slug, profesional=selection.professional.slug if selection.professional, fecha=selection.day.isoformat() if selection.day, hora=selection.time | clock if selection.time, tono=selection.tone, mes=month.strftime('%Y-%m')) }}">{{ label }}</a>
+{% else %}<span></span>{% endif %}
+{% endmacro %}
+
+{% macro calendar(selection) %}
+<div class="calendar">
+  <div class="calendar__head">
+    {{ month_link(selection, selection.previous_month, "Mes anterior") }}
+    <h3>{{ selection.month | month_name | capitalize }}</h3>
+    {{ month_link(selection, selection.next_month, "Mes siguiente") }}
+  </div>
+  <input type="hidden" name="mes" value="{{ selection.month.strftime('%Y-%m') }}">
+  {% if selection.day and (selection.day.month, selection.day.year) != (selection.month.month, selection.month.year) %}
+  <input type="hidden" name="fecha" value="{{ selection.day.isoformat() }}">
+  {% endif %}
+  <div class="calendar__grid">
+    {% for name in ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"] %}<span class="calendar__weekday" aria-hidden="true">{{ name }}</span>{% endfor %}
+    {% for week in selection.weeks %}{% for day in week %}
+    {% if day.month != selection.month.month %}<span></span>
+    {% else %}
+    <div class="day">
+      <input type="radio" name="fecha" id="fecha-{{ day.isoformat() }}" value="{{ day.isoformat() }}"{{ " checked" if day == selection.day }}{{ " disabled" if day not in selection.openings }}>
+      <label for="fecha-{{ day.isoformat() }}"><span aria-hidden="true">{{ day.day }}</span><span class="visually-hidden">{{ day | long_date }}</span></label>
+    </div>
+    {% endif %}
+    {% endfor %}{% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro time_options(selection) %}
+<div class="times">
+  {% for time in selection.day_times %}
+  <div>
+    <input type="radio" name="hora" id="hora-{{ time | clock }}" value="{{ time | clock }}"{{ " checked" if time == selection.time }}>
+    <label class="slot" for="hora-{{ time | clock }}">{{ time | clock }}</label>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro tone_options(selected) %}
+<div class="times times--tone">
+  <div>
+    <input type="radio" name="tono" id="tono-salon" value=""{{ " checked" if not selected }}>
+    <label class="slot" for="tono-salon">En el salón</label>
+  </div>
+  {% for slug, name in TONES.items() %}
+  <div>
+    <input type="radio" name="tono" id="tono-{{ slug }}" value="{{ slug }}"{{ " checked" if slug == selected }}>
+    <label class="slot" for="tono-{{ slug }}"><span class="tone-dot" style="--polish: var(--tone-{{ slug }})" aria-hidden="true"></span>{{ name }}</label>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro summary(rows) %}
+<dl class="summary">
+  {% for label, value in rows %}
+  <div><dt>{{ label }}</dt><dd{% if not value %} class="is-pending"{% endif %}>{{ value or "Sin elegir" }}</dd></div>
+  {% endfor %}
+</dl>
+{% endmacro %}

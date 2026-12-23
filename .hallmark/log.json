@@ -1,0 +1,168 @@
+[
+ {
+  "shape": "Photographic scenes",
+  "theme": "Atelier",
+  "axes": "dark/roman-serif/warm-gold",
+  "hero": "Scene",
+  "nav": "overlay glass",
+  "footer": "mast, four columns",
+  "imagery": "photographs Pexels 5, plum wash",
+  "photos": [
+   "pexels 3771087",
+   "pexels 7446921",
+   "pexels 34930138",
+   "pexels 5378703",
+   "pexels 7195809"
+  ],
+  "entry": "free times glass bar",
+  "fingerprint": "scene/glass/tone list",
+  "sections": [
+   "Hero",
+   "Menu",
+   "Color scene",
+   "Table",
+   "Visit",
+   "Footer"
+  ],
+  "signature": "a list of tones that wash the photograph",
+  "waived": [
+   "59",
+   "83"
+  ],
+  "prompt": "redesign: logo concha, lista de tonos",
+  "date": "2026-12-23",
+  "mode": "build"
+ },
+ {
+  "shape": "Photographic scenes",
+  "theme": "Atelier",
+  "axes": "dark/roman-serif/warm-gold",
+  "hero": "Scene",
+  "nav": "overlay glass",
+  "footer": "mast, four columns",
+  "imagery": "photographs Pexels 5, plum wash",
+  "photos": [
+   "pexels 3771087",
+   "pexels 7446921",
+   "pexels 34930138",
+   "pexels 5378703",
+   "pexels 7195809"
+  ],
+  "entry": "free times glass bar",
+  "fingerprint": "scene/glass/tone wash",
+  "sections": [
+   "Hero",
+   "Menu",
+   "Color scene",
+   "Table",
+   "Visit",
+   "Footer"
+  ],
+  "signature": "polish swatches that wash the photograph in their tone",
+  "waived": [
+   "39b",
+   "59",
+   "83"
+  ],
+  "prompt": "redesign: seccion de color, relieves, pie cargado",
+  "date": "2026-12-23",
+  "mode": "build"
+ },
+ {
+  "shape": "Photographic scenes",
+  "theme": "Atelier",
+  "axes": "dark/roman-serif/warm-gold",
+  "hero": "Scene",
+  "nav": "overlay glass",
+  "footer": "letter close",
+  "imagery": "photographs Pexels 5, plum wash",
+  "photos": [
+   "pexels 3771087",
+   "pexels 7446921",
+   "pexels 34930138",
+   "pexels 5378703",
+   "pexels 7195809"
+  ],
+  "entry": "free times glass bar",
+  "fingerprint": "scene/glass/swatches",
+  "sections": [
+   "Hero",
+   "Menu",
+   "Swatches",
+   "Table",
+   "Visit",
+   "Footer"
+  ],
+  "signature": "receptionist with real free times on glass",
+  "waived": [
+   "39b",
+   "59",
+   "83"
+  ],
+  "prompt": "refe_01, ciruela y dorado, fotos comerciales",
+  "date": "2026-12-23",
+  "mode": "build"
+ },
+ {
+  "shape": "Marquee Hero",
+  "theme": "Atelier",
+  "axes": "dark/roman-serif/chromatic-yellow",
+  "hero": "Poster",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "photographs CC0 3, natural",
+  "photos": [
+   "stocksnap X9KRF6WMPN",
+   "rawpixel 5954953",
+   "stocksnap HNXFQDGG6O"
+  ],
+  "entry": "free times card",
+  "fingerprint": "poster/slab/swatches",
+  "sections": [
+   "Hero",
+   "Schedule",
+   "Switcher",
+   "Swatches",
+   "Table",
+   "Split",
+   "Footer"
+  ],
+  "signature": "polish swatches that tint the page",
+  "waived": [
+   "39b"
+  ],
+  "prompt": "Atelier con la paleta ciruela, impactante",
+  "date": "2026-12-23",
+  "mode": "build"
+ },
+ {
+  "shape": "Marquee Hero",
+  "theme": "Hedgerow",
+  "axes": "dark/high-contrast-serif/chromatic-yellow",
+  "hero": "Poster",
+  "nav": "slab",
+  "footer": "statement",
+  "imagery": "photographs CC0 3, natural",
+  "photos": [
+   "stocksnap X9KRF6WMPN",
+   "rawpixel 5954953",
+   "stocksnap HNXFQDGG6O"
+  ],
+  "entry": "free times",
+  "fingerprint": "poster/slab/schedule",
+  "sections": [
+   "Hero",
+   "Schedule",
+   "Switcher",
+   "Split",
+   "Table",
+   "Split",
+   "Footer"
+  ],
+  "signature": "portrait dissolving into plum",
+  "waived": [],
+  "prompt": "landing salon de uñas con reserva",
+  "date": "2026-12-23",
+  "mode": "build"
+ }
+]

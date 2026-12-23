@@ -1,0 +1,78 @@
+{# Contenido del local: carta, equipo y horarios libres. #}
+{% from "macros/ui.html" import button_link %}
+
+{% macro openings_board(openings, service) %}
+{% if openings %}
+<ol class="openings">
+  {% for day, times in openings %}
+  <li>
+    <h3>{{ day | weekday | capitalize }} {{ day.day }}</h3>
+    <ul>
+      {% for time in times %}
+      <li><a class="slot" href="{{ url_for('booking.new', servicio=service.slug, fecha=day.isoformat(), hora=time | clock) }}#datos">{{ time | clock }}<span class="visually-hidden">, {{ day | long_date }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="lead">No quedan turnos en las próximas tres semanas. La agenda completa muestra las fechas siguientes.</p>
+{% endif %}
+{% endmacro %}
+
+{% macro spotlight_card(service) %}
+<h2>{{ service.name }}</h2>
+<p>{{ service.description }}</p>
+<p class="spotlight__facts figure">{{ service.price | price }}, {{ service.duration_minutes | duration }}</p>
+<a href="{{ url_for('booking.new', servicio=service.slug) }}">Reservar<span class="visually-hidden"> {{ service.name }}</span></a>
+{% endmacro %}
+
+{% macro service_row(service) %}
+<li class="service">
+  <h3>{{ service.name }}</h3>
+  <p class="service__text">{{ service.description }}</p>
+  <p class="service__time">{{ service.duration_minutes | duration }}</p>
+  <p class="service__price figure">{{ service.price | price }}</p>
+  {{ button_link("Reservar", url_for('booking.new', servicio=service.slug), "quiet", service.name) }}
+</li>
+{% endmacro %}
+
+{% macro service_menu(menu) %}
+<div class="menu" data-tabs>
+  <div class="menu__tabs" role="tablist" aria-label="Tipo de servicio" hidden>
+    {% for category, _ in menu %}
+    <button type="button" role="tab" id="tab-{{ loop.index }}" aria-controls="panel-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ category }}</button>
+    {% endfor %}
+  </div>
+  {% for category, services in menu %}
+  <section role="tabpanel" id="panel-{{ loop.index }}" aria-label="{{ category }}">
+    <ul class="menu__list">{% for service in services %}{{ service_row(service) }}{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro team_table(professionals) %}
+{% set days = ["Martes", "Miércoles", "Jueves", "Viernes", "Sábado"] %}
+<table class="team">
+  <thead>
+    <tr>
+      <th scope="col">Profesional</th>
+      {% for day in days %}<th scope="col">{{ day }}</th>{% endfor %}
+      <th scope="col"><span class="visually-hidden">Reservar</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for person in professionals %}
+    <tr>
+      <th scope="row"><span class="team__name">{{ person.name }}</span><span class="team__skill">{{ person.specialty }}</span></th>
+      {% for day in days %}
+      {% set shift = person.shift_on(loop.index) %}
+      <td data-day="{{ day }}"{% if not shift %} class="is-off"{% endif %}>{% if shift %}{{ shift.starts.hour }} a {{ shift.ends.hour }}{% else %}<span class="visually-hidden">No atiende</span>{% endif %}</td>
+      {% endfor %}
+      <td class="team__action"><a href="{{ url_for('booking.new', profesional=person.slug) }}">Reservar<span class="visually-hidden"> con {{ person.name }}</span></a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}

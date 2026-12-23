@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% from "macros/ui.html" import button_link %}
+{% block title %}Página no encontrada, {{ studio.name }}{% endblock %}
+{% block content %}
+<div class="page-head page-head--tall container">
+  <h1>Esta página no existe</h1>
+  <p class="lead">El enlace puede estar incompleto o el código de reserva tener un error.</p>
+  {{ button_link("Volver al inicio", url_for('main.index')) }}
+</div>
+{% endblock %}

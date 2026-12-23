@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ page.title }}, {{ studio.name }}{% endblock %}
+{% block content %}
+<div class="page-head container">
+  <h1>{{ page.title }}</h1>
+</div>
+<div class="band-cream booking">
+  <div class="container legal">
+    <nav class="legal__nav" aria-label="Textos legales">
+      <ul>
+        {% for item in legal_pages %}
+        <li><a href="{{ url_for('legal.page', slug=item.slug) }}"{% if item.slug == page.slug %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="legal__text">
+      {% for title, text in page.sections %}
+      <section><h2>{{ title }}</h2><p>{{ text }}</p></section>
+      {% endfor %}
+      <p class="step__note">Texto modelo de un local ficticio. Contacto: <a href="mailto:{{ studio.email }}">{{ studio.email }}</a>.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
