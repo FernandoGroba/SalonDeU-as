@@ -1,6 +1,7 @@
 import pytest
 from sqlalchemy import inspect, text
 
+import pages.build as page_build
 from salon.data.tones import DEFAULT_TONE, TONES, Tone
 from salon.extensions import db
 
@@ -81,6 +82,25 @@ def test_footer_links_to_every_legal_page(client, slug):
 
 def test_unknown_legal_page_is_404(client):
     assert client.get("/legales/nada/").status_code == 404
+
+
+def test_admin_is_generated_for_the_static_demo(tmp_path, monkeypatch):
+    output = tmp_path / "pages"
+    monkeypatch.setattr(page_build, "OUTPUT", output)
+
+    page_build.build()
+
+    homepage = (output / "index.html").read_text(encoding="utf-8")
+    admin = (output / "admin" / "index.html").read_text(encoding="utf-8")
+    assert 'href="./admin/">Panel de demo</a>' in homepage
+    assert "Demo · datos ficticios" in admin
+    assert (output / "static" / "js" / "admin.js").exists()
+    assert (output / "static" / "js" / "demo-store.js").exists()
+    assert (output / "static" / "css" / "admin.css").exists()
+
+
+def test_admin_is_not_exposed_by_the_flask_app(client):
+    assert client.get("/admin/").status_code == 404
 
 
 def test_chosen_tone_travels_from_landing_to_booking(client):

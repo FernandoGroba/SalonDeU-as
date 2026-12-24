@@ -117,6 +117,18 @@ python -m http.server 8000 --directory dist/pages           # http://localhost:8
 `.github/workflows/pages.yml` la publica con cada push a `main`, si pasan las pruebas. En el
 repositorio hay que elegir una vez **Settings > Pages > Source: GitHub Actions**.
 
+### Panel de demostración
+
+La demo también incluye un panel accesible desde **Panel de demo** en la portada o en
+`/admin/`. Permite administrar servicios, profesionales y tonos, revisar turnos y probar
+los estados pendiente, confirmado, atendido, cancelado y ausente. El resumen muestra
+reservas por servicio y profesionales activos.
+
+Es una simulación: todos los datos son ficticios y los cambios se guardan solo en el
+`localStorage` del navegador actual. **No ingresar datos personales ni usarlo para
+administrar un salón real.** El botón **Restaurar demo** borra los cambios locales y
+recupera el catálogo inicial. GitHub Pages no ejecuta Flask ni comparte esos datos.
+
 ## Estructura
 
 ```

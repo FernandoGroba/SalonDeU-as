@@ -25,7 +25,7 @@ from salon.services.availability import local_now, next_openings
 
 HERE = Path(__file__).parent
 OUTPUT = HERE.parent / "dist" / "pages"
-SCRIPTS = ("availability.js", "demo.js")
+SCRIPTS = ("availability.js", "demo.js", "demo-store.js", "admin.js")
 NOTICE = (
     "Esto es una demostración: la reserva se guarda solo en este navegador y el salón no existe. "
     "Conviene usar datos inventados."
@@ -42,10 +42,15 @@ def demo_data(app: Flask) -> dict:
             {
                 "slug": item.slug,
                 "name": item.name,
+                "category": item.category,
+                "description": item.description,
                 "minutes": item.duration_minutes,
                 "duration": duration(item.duration_minutes),
                 "price": price(item.price),
+                "priceAmount": item.price,
+                "position": item.position,
                 "professionals": [person.slug for person in item.professionals],
+                "active": True,
             }
             for item in services
         ],
@@ -54,6 +59,8 @@ def demo_data(app: Flask) -> dict:
                 "slug": person.slug,
                 "name": person.name,
                 "specialty": person.specialty,
+                "position": person.position,
+                "active": True,
                 "shifts": {
                     shift.weekday: [
                         shift.starts.hour * 60 + shift.starts.minute,
@@ -64,7 +71,9 @@ def demo_data(app: Flask) -> dict:
             }
             for person in people
         ],
-        "tones": {slug: tone._asdict() for slug, tone in TONES.items()},
+        "tones": {
+            slug: {**tone._asdict(), "active": True} for slug, tone in TONES.items()
+        },
         "weekdays": WEEKDAYS,
         "months": MONTHS,
         "timezone": str(config["TIMEZONE"]),
@@ -97,6 +106,15 @@ def adapt(html: str, folder: str) -> str:
     if folder.startswith("reservas"):
         html = html.replace("</h1>", f'</h1>\n  <p class="lead">{NOTICE}</p>')
     script = f'<script src="{root}static/js/demo.js" type="module"></script>\n  '
+    if not folder:
+        script += f'<script src="{root}static/js/catalog-ui.js" type="module"></script>\n  '
+        html = html.replace(
+            "</div>\n</header>",
+            '<a class="btn btn--quiet admin-entry" href="./admin/">Panel de demo</a>\n'
+            "  </div>\n"
+            "</header>",
+            1,
+        )
     return html.replace(
         f'<script src="{root}static/js/app.js"', f'{script}<script src="{root}static/js/app.js"'
     )
@@ -107,6 +125,7 @@ def build() -> None:
     shutil.copytree(HERE.parent / "src" / "salon" / "static", OUTPUT / "static")
     for name in SCRIPTS:
         shutil.copy(HERE / name, OUTPUT / "static" / "js" / name)
+    shutil.copy(HERE / "catalog-ui.js", OUTPUT / "static" / "js" / "catalog-ui.js")
 
     with tempfile.TemporaryDirectory() as folder:
 
@@ -136,6 +155,9 @@ def build() -> None:
         target = OUTPUT / folder / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(adapt(html, folder), encoding="utf-8")
+    admin = OUTPUT / "admin" / "index.html"
+    admin.parent.mkdir(parents=True, exist_ok=True)
+    admin.write_text((HERE / "admin.html").read_text(encoding="utf-8"), encoding="utf-8")
     (OUTPUT / "static" / "js" / "data.js").write_text(f"export default {data};\n", encoding="utf-8")
     print(f"{len(pages)} páginas en {OUTPUT}")
 

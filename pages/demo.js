@@ -1,46 +1,53 @@
 // Reserva sin servidor para GitHub Pages. Arma el mismo panel que las plantillas de Flask
 // y guarda los turnos en localStorage. El resto del sitio usa los scripts de siempre.
 import { addDays, clock, findOpenings, localNow, toDate, toIso, weekday } from "./availability.js";
-import data from "./data.js";
+import { getBookings, getCatalog, saveBookings } from "./demo-store.js";
 
-const STORE = "nacar-reservas";
+const data = getCatalog();
 const TAKEN = "Ese horario ya no está disponible. Hay que elegir otro para continuar.";
 const ANY_TONE = "Se elige en el salón";
 const people = new Map(data.professionals.map((person) => [person.slug, person]));
 const services = new Map(data.services.map((service) => [service.slug, service]));
 
-const saved = () => {
-  try {
-    return JSON.parse(localStorage.getItem(STORE)) ?? [];
-  } catch {
-    return [];
-  }
-};
-const save = (bookings) => localStorage.setItem(STORE, JSON.stringify(bookings));
+const saved = getBookings;
+const save = saveBookings;
 
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
+const escapeHTML = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+  );
 const longDate = (day) =>
   `${data.weekdays[weekday(day)]} ${toDate(day).getUTCDate()} de ${data.months[toDate(day).getUTCMonth()]}`;
 const when = (test, html) => (test ? html : "");
 const checked = (test) => when(test, " checked");
 const toneLabel = (slug) =>
-  data.tones[slug]
-    ? `<span class="tone-label"><span class="tone-dot" style="--polish: ${data.tones[slug].color}" aria-hidden="true"></span>${data.tones[slug].name}</span>`
+  data.tones[slug]?.active
+    ? `<span class="tone-label"><span class="tone-dot" style="--polish: ${data.tones[slug].color}" aria-hidden="true"></span>${escapeHTML(data.tones[slug].name)}</span>`
     : ANY_TONE;
 
 // Lee la elección de la URL y descarta lo que no corresponde, igual que selection.py.
 function readSelection(params) {
   const now = localNow(data);
-  const chosen = { now, tone: data.tones[params.get("tono")] ? params.get("tono") : "" };
+  const chosen = {
+    now,
+    tone: data.tones[params.get("tono")]?.active ? params.get("tono") : "",
+  };
   chosen.service = services.get(params.get("servicio"));
+  if (!chosen.service?.active) chosen.service = undefined;
   chosen.professional = people.get(params.get("profesional"));
-  chosen.services = data.services;
+  if (!chosen.professional?.active) chosen.professional = undefined;
+  chosen.services = data.services.filter((item) => item.active).sort((a, b) => a.position - b.position);
   if (!chosen.service) {
     if (chosen.professional)
-      chosen.services = data.services.filter((item) => item.professionals.includes(chosen.professional.slug));
+      chosen.services = chosen.services.filter((item) =>
+        item.professionals.includes(chosen.professional.slug),
+      );
     return chosen;
   }
-  chosen.team = chosen.service.professionals.map((slug) => people.get(slug));
+  chosen.team = chosen.service.professionals
+    .map((slug) => people.get(slug))
+    .filter((person) => person?.active);
   if (!chosen.team.includes(chosen.professional)) chosen.professional = undefined;
   const pool = chosen.professional ? [chosen.professional] : chosen.team;
   chosen.openings = findOpenings(data, saved(), chosen.service, pool, now);
@@ -61,9 +68,9 @@ function readSelection(params) {
 
 const option = (name, value, title, detail, aside, on) => `
   <div class="option">
-    <input type="radio" id="${name}-${value || "todas"}" name="${name}" value="${value}"${checked(on)}>
-    <label for="${name}-${value || "todas"}"><span class="option__title">${title}</span>
-      ${when(aside, `<span class="option__aside">${aside}</span>`)}<span class="option__detail">${detail}</span></label>
+    <input type="radio" id="${escapeHTML(name)}-${escapeHTML(value || "todas")}" name="${escapeHTML(name)}" value="${escapeHTML(value)}"${checked(on)}>
+    <label for="${escapeHTML(name)}-${escapeHTML(value || "todas")}"><span class="option__title">${escapeHTML(title)}</span>
+      ${when(aside, `<span class="option__aside">${escapeHTML(aside)}</span>`)}<span class="option__detail">${escapeHTML(detail)}</span></label>
   </div>`;
 
 const step = (title, body, note) => `
@@ -120,10 +127,10 @@ function panel(params, notice) {
   const complete = time !== undefined;
   const rows = [
     ["Servicio", service?.name],
-    ["Profesional", professional?.name ?? when(service, "Sin preferencia")],
+    ["Profesional", professional?.name ?? (service ? "Sin preferencia" : "")],
     ["Día", day && capital(longDate(day))],
     ["Horario", complete && clock(time)],
-    ["Tono", toneLabel(tone)],
+    ["Tono", tone],
   ];
   return `
   ${when(notice, `<p class="notice" role="alert">${notice}</p>`)}
@@ -132,7 +139,7 @@ function panel(params, notice) {
     <form id="eleccion" action="./" data-choices>
       ${step(
         "Servicio",
-        `${when(professional && !service, `<input type="hidden" name="profesional" value="${professional?.slug}"><p class="step__note">Servicios de ${professional?.name}. <a data-swap href="${query({ tono: tone })}">Ver todos</a></p>`)}
+        `        ${when(professional && !service, `<input type="hidden" name="profesional" value="${escapeHTML(professional.slug)}"><p class="step__note">Servicios de ${escapeHTML(professional.name)}. <a data-swap href="${query({ tono: tone })}">Ver todos</a></p>`)}
         <div class="options options--two">${chosen.services.map((item) => option("servicio", item.slug, item.name, item.duration, item.price, item === service)).join("")}</div>`,
       )}
       ${when(
@@ -148,7 +155,7 @@ function panel(params, notice) {
         complete
           ? step(
               "Tono",
-              `<div class="times times--tone">${slot("tono", "", "En el salón", !tone)}${Object.keys(data.tones).map((slug) => slot("tono", slug, toneLabel(slug), slug === tone)).join("")}</div>`,
+              `<div class="times times--tone">${slot("tono", "", "En el salón", !tone)}${Object.keys(data.tones).filter((slug) => data.tones[slug].active).map((slug) => slot("tono", slug, toneLabel(slug), slug === tone)).join("")}</div>`,
               "Queda guardado en la reserva, junto con el turno. Es opcional y puede cambiarse ese mismo día.",
             )
           : when(tone, `<input type="hidden" name="tono" value="${tone}">`)
@@ -163,8 +170,8 @@ function panel(params, notice) {
     )}
   </div>
   <aside class="booking__summary" aria-label="Resumen del turno"><h2 class="step__title">El turno</h2>
-    <dl class="summary">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd${when(!value, ' class="is-pending"')}>${value || "Sin elegir"}</dd></div>`).join("")}</dl>
-    ${when(service, `<p class="booking__price figure">${service?.price}</p><p class="step__note">Se paga en el local.</p>`)}
+    <dl class="summary">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd${when(!value, ' class="is-pending"')}>${label === "Tono" && value ? toneLabel(value) : escapeHTML(value || "Sin elegir")}</dd></div>`).join("")}</dl>
+    ${when(service, `<p class="booking__price figure">${escapeHTML(service.price)}</p><p class="step__note">Se paga en el local.</p>`)}
   </aside></div>`;
 }
 
@@ -198,7 +205,26 @@ function confirm(form, root) {
   const letters = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const code = [...crypto.getRandomValues(new Uint32Array(8))].map((n) => letters[n % letters.length]).join("");
   const email = form.elements.email.value.trim().toLowerCase();
-  save([...bookings, { code, email, service: service.slug, professional: person.slug, day, start: time, minutes: service.minutes, tone }]);
+  save([
+    ...bookings,
+    {
+      code,
+      email,
+      customerName: form.elements.nombre.value.trim(),
+      phone: form.elements.telefono.value.trim(),
+      service: service.slug,
+      serviceName: service.name,
+      professional: person.slug,
+      professionalName: person.name,
+      day,
+      start: time,
+      minutes: service.minutes,
+      price: service.price,
+      tone,
+      status: "confirmado",
+      cancelled: false,
+    },
+  ]);
   location.assign(`detalle/?codigo=${code}`);
 }
 
@@ -212,23 +238,27 @@ function showDetail() {
       '<div><p>No hay una reserva con ese código en este navegador.</p><a class="btn btn--primary" href="../">Reservar un turno</a></div>';
     return;
   }
-  if (booking.cancelled) main.replaceChildren(document.querySelector("#cancelled").content.cloneNode(true));
+  if (booking.status === "cancelado")
+    main.replaceChildren(document.querySelector("#cancelled").content.cloneNode(true));
   const now = localNow(data);
   if (booking.day < now.day || (booking.day === now.day && booking.start <= now.minutes))
     main.querySelector(".cancel")?.remove();
   const service = services.get(booking.service);
   const values = {
-    Servicio: service.name,
-    Profesional: people.get(booking.professional).name,
+    Servicio: booking.serviceName ?? service.name,
+    Profesional: booking.professionalName ?? people.get(booking.professional)?.name ?? "Profesional",
     Día: capital(longDate(booking.day)),
     Horario: `${clock(booking.start)} a ${clock(booking.start + booking.minutes)}`,
     Tono: toneLabel(booking.tone),
-    Precio: service.price,
+    Precio: booking.price ?? service.price,
   };
   main.querySelector(".detail__code").textContent = booking.code;
   main.querySelectorAll(".summary > div").forEach((row) => {
     const label = row.querySelector("dt");
-    if (values[label.textContent]) row.querySelector("dd").innerHTML = values[label.textContent];
+    if (values[label.textContent]) {
+      if (label.textContent === "Tono" && booking.tone) row.querySelector("dd").innerHTML = values[label.textContent];
+      else row.querySelector("dd").textContent = values[label.textContent];
+    }
     if (label.textContent === "Tono" && booking.tone) label.textContent = "Tono guardado";
   });
   document.title = `Reserva ${booking.code}`;
@@ -248,8 +278,18 @@ function lookUp(form) {
 
 // La portada se generó en otra fecha: los próximos turnos se calculan al abrirla.
 function refreshOpenings(list) {
-  const service = services.get("semipermanente");
-  const team = service.professionals.map((slug) => people.get(slug));
+  const service =
+    data.services.find((item) => item.slug === "semipermanente" && item.active)
+    ?? data.services.find((item) => item.active);
+  if (!service) {
+    list.replaceChildren();
+    return;
+  }
+  const team = service.professionals.map((slug) => people.get(slug)).filter((person) => person?.active);
+  if (!team.length) {
+    list.replaceChildren();
+    return;
+  }
   const days = [...findOpenings(data, saved(), service, team, localNow(data), 21)].slice(0, 4);
   list.innerHTML = days
     .map(([day, times]) => {
@@ -286,7 +326,11 @@ document.addEventListener(
     if (form.matches(".lookup")) lookUp(form);
     if (form.closest(".cancel")) {
       const code = new URLSearchParams(location.search).get("codigo");
-      save(saved().map((item) => (item.code === code ? { ...item, cancelled: true } : item)));
+      save(
+        saved().map((item) =>
+          item.code === code ? { ...item, status: "cancelado", cancelled: true } : item,
+        ),
+      );
       location.reload();
     }
   },

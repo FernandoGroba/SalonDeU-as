@@ -80,3 +80,18 @@ def test_links_work_inside_a_subfolder():
         '<a href="../../reservas/?tono=oro"></a>'
         '<img srcset="../../static/a.webp 1000w, ../../static/b.webp 2w">'
     )
+
+
+def test_demo_catalog_has_fields_for_browser_management(app):
+    data = demo_data(app)
+    service = next(item for item in data["services"] if item["slug"] == "semipermanente")
+    professional = next(item for item in data["professionals"] if item["slug"] == "ines-duarte")
+
+    assert service["category"] == "Manos"
+    assert service["description"]
+    assert service["priceAmount"] == 54_000
+    assert service["position"] == 1
+    assert service["active"] is True
+    assert professional["position"] == 0
+    assert professional["active"] is True
+    assert data["tones"]["granate"]["active"] is True

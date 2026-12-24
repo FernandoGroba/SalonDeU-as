@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel de demo · Nácar</title>
+  <link rel="icon" type="image/svg+xml" href="../static/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <link href="../static/css/site.css" rel="stylesheet">
+  <link href="../static/css/admin.css" rel="stylesheet">
+  <script src="../static/js/admin.js" type="module"></script>
+</head>
+<body class="admin">
+  <a class="skip" href="#admin-main">Ir al contenido</a>
+  <header class="admin-topbar">
+    <a class="admin-brand" href="../" aria-label="Nácar, volver al sitio">Nácar</a>
+    <p class="admin-demo-label"><span aria-hidden="true"></span>Demo · datos ficticios</p>
+    <div class="admin-topbar__actions">
+      <a class="btn btn--quiet" href="../">Ver sitio</a>
+      <button class="btn btn--quiet" type="button" data-reset-open>Restaurar demo</button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Administración de la demo">
+      <p class="admin-sidebar__label">Nácar</p>
+      <nav class="admin-nav" aria-label="Secciones del panel">
+        <button type="button" data-screen="overview" aria-current="page">Resumen</button>
+        <button type="button" data-screen="bookings">Turnos</button>
+        <button type="button" data-screen="services">Servicios</button>
+        <button type="button" data-screen="professionals">Profesionales</button>
+        <button type="button" data-screen="tones">Tonos</button>
+      </nav>
+      <p class="admin-sidebar__note">Los cambios se guardan solo en este navegador.</p>
+    </aside>
+
+    <main class="admin-main" id="admin-main" tabindex="-1">
+      <header class="admin-page-head">
+        <div>
+          <h1 data-page-title>Resumen</h1>
+          <p data-page-description>La actividad de la agenda en un vistazo.</p>
+        </div>
+        <label class="admin-period" data-period-wrap>
+          <span>Período de actividad</span>
+          <select data-period>
+            <option value="30">Últimos 30 días</option>
+            <option value="90">Últimos 90 días</option>
+            <option value="month">Este mes</option>
+          </select>
+        </label>
+      </header>
+
+      <p class="admin-feedback" role="status" aria-live="polite" data-feedback hidden></p>
+      <p class="admin-error" role="alert" data-error hidden></p>
+
+      <section class="admin-view" data-view="overview">
+        <div class="admin-stats" data-stats></div>
+        <div class="admin-overview-grid">
+          <section class="admin-panel admin-ranking" aria-labelledby="ranking-title">
+            <div class="admin-panel__head">
+              <div>
+                <h2 id="ranking-title">Servicios reservados</h2>
+                <p>Reservas del período; se excluyen las canceladas.</p>
+              </div>
+            </div>
+            <div data-ranking></div>
+          </section>
+          <section class="admin-panel admin-next" aria-labelledby="next-title">
+            <div class="admin-panel__head">
+              <div>
+                <h2 id="next-title">Próximos turnos</h2>
+                <p>Reservas pendientes de atención.</p>
+              </div>
+              <button class="admin-text-link" type="button" data-screen-link="bookings">Ver todos</button>
+            </div>
+            <div data-upcoming></div>
+          </section>
+        </div>
+        <section class="admin-panel admin-quick" aria-labelledby="quick-title">
+          <div class="admin-panel__head">
+            <div>
+              <h2 id="quick-title">Administrar el catálogo</h2>
+              <p>Los cambios afectan la demo de reservas en este navegador.</p>
+            </div>
+          </div>
+          <div class="admin-quick__links">
+            <button type="button" data-screen-link="services">Editar servicios</button>
+            <button type="button" data-screen-link="professionals">Editar profesionales</button>
+            <button type="button" data-screen-link="tones">Agregar tonos</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="admin-view" data-view="bookings" hidden>
+        <section class="admin-panel">
+          <div class="admin-panel__head admin-panel__head--wrap">
+            <div>
+              <h2>Agenda</h2>
+              <p>Las reservas web ingresan como confirmadas. Los datos de ejemplo son ficticios.</p>
+            </div>
+            <div class="admin-booking-tools">
+              <label class="admin-search">
+                <span class="visually-hidden">Buscar por nombre, servicio o profesional</span>
+                <input type="search" data-booking-search placeholder="Buscar turnos">
+              </label>
+              <button class="btn btn--quiet" type="button" data-seed-bookings>Cargar turnos ficticios</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap" data-bookings></div>
+        </section>
+      </section>
+
+      <section class="admin-view" data-view="services" hidden>
+        <section class="admin-panel">
+          <div class="admin-panel__head admin-panel__head--wrap">
+            <div>
+              <h2>Servicios</h2>
+              <p>Precio, duración, profesionales y disponibilidad de la carta.</p>
+            </div>
+            <button class="btn btn--primary" type="button" data-create="service">Agregar servicio</button>
+          </div>
+          <div data-service-form></div>
+          <div class="admin-table-wrap" data-services></div>
+        </section>
+      </section>
+
+      <section class="admin-view" data-view="professionals" hidden>
+        <section class="admin-panel">
+          <div class="admin-panel__head admin-panel__head--wrap">
+            <div>
+              <h2>Profesionales</h2>
+              <p>Servicios que atienden, horarios y estado en la agenda.</p>
+            </div>
+            <button class="btn btn--primary" type="button" data-create="professional">Agregar profesional</button>
+          </div>
+          <div data-professional-form></div>
+          <div class="admin-table-wrap" data-professionals></div>
+        </section>
+      </section>
+
+      <section class="admin-view" data-view="tones" hidden>
+        <section class="admin-panel">
+          <div class="admin-panel__head admin-panel__head--wrap">
+            <div>
+              <h2>Tonos de esmalte</h2>
+              <p>Los tonos activos aparecen como opción en la reserva.</p>
+            </div>
+            <button class="btn btn--primary" type="button" data-create="tone">Agregar tono</button>
+          </div>
+          <div data-tone-form></div>
+          <div class="admin-tone-grid" data-tones></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="admin-dialog" data-reset-dialog aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">¿Restaurar la demo?</h2>
+      <p>Se borrarán los cambios y turnos ficticios guardados en este navegador. La demo volverá a los datos iniciales.</p>
+      <div class="actions">
+        <button class="btn btn--quiet" value="cancel">Seguir editando</button>
+        <button class="btn btn--primary" value="confirm" data-reset-confirm>Restaurar datos</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
