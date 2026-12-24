@@ -485,7 +485,7 @@ body.admin {
 .admin-schedule-row { display: grid; grid-template-columns: minmax(110px, 1fr) 1fr 1fr; align-items: center; gap: var(--space-sm); }
 .admin-schedule-row label { display: flex; align-items: center; gap: var(--space-xs); }
 .admin-schedule-row input[type="time"] { min-height: 40px; }
-.admin-tone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-sm); }
+.admin-tone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: var(--space-sm); }
 .admin-tone {
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) auto;
@@ -552,6 +552,8 @@ body.admin {
   .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-stat { min-height: 106px; }
   .admin-panel { padding: var(--space-md); }
+  .admin-tone { grid-template-columns: 42px minmax(0, 1fr); }
+  .admin-tone > .admin-table__actions { grid-column: 1 / -1; justify-self: end; }
   .admin-ranking-item { grid-template-columns: minmax(90px, 1fr) minmax(48px, 1fr) 28px; gap: var(--space-xs); }
   .admin-ranking-extremes { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
   .admin-form-grid { grid-template-columns: minmax(0, 1fr); }
